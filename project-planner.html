@@ -220,7 +220,7 @@
           </div>
           <p class="err" id="pl-err-type" role="alert" hidden></p>
           <div class="fields pl__gap">
-            <div class="field"><label for="pl-where">City or ZIP code <i>(optional)</i></label><input id="pl-where" type="text" autocomplete="postal-code"></div>
+            <div class="field"><label for="pl-where">Address <i>(optional, or just the city or ZIP code)</i></label><input id="pl-where" type="text" autocomplete="street-address"></div>
             <div class="field"><label for="pl-when">Timing</label><select id="pl-when"><option>As soon as possible</option><option selected>In 1 to 3 months</option><option>Just planning</option></select></div>
           </div>
         </div>
@@ -469,7 +469,7 @@
         function summary() {
           var lines = ["Project: " + picked("pl-type")];
           function add(label, text) { if (text) lines.push(label + text); }
-          add("Where: ", value("pl-where"));
+          add("Address: ", value("pl-where"));
           lines.push("Timing: " + $("pl-when").value);
           add("\nIdea: ", value("pl-idea"));
           add("\nLinks:\n", value("pl-links"));

@@ -287,7 +287,7 @@
             </div>
           </figure>
           <p class="rp__note">This picture was made by AI from your photo. It is a concept to help you choose a direction. It is not a design, a drawing, or a promise of the finished space.</p>
-          <p class="rp__note" id="rp-last" hidden>That's your two ideas for today. Like one? Send it to us and we will take it from there.</p>
+          <p class="rp__note" id="rp-last" hidden>That's your two ideas for today. Like one? Send it to us, add as many photos and ideas as you like, and we will take it from there.</p>
           <div class="rp__send">
             <button class="btn btn--primary" type="button" id="rp-send">Send this idea to YALLA</button>
             <button class="btn btn--quiet" type="button" id="rp-again">Try another look</button>
@@ -319,7 +319,7 @@
           if (text && withPlanner) {
             var a = document.createElement("a");
             a.href = "project-planner.html#planner";
-            a.textContent = "Open the project planner";
+            a.textContent = "Send us your photos and ideas";
             p.appendChild(document.createTextNode(" "));
             p.appendChild(a);
           }
@@ -332,7 +332,7 @@
           if (add) { t.n += 1; try { localStorage.setItem("yalla-dys", JSON.stringify(t)); } catch (err) {} }
           return t.n;
         }
-        var DONE = "That's your two ideas for today. Send us the one you like and we will take it from there.";
+        var DONE = "That's your two ideas for today. You can still send us as many photos and ideas as you like, with your measurements, and we will take it from there.";
 
         // ----- the photo: made smaller in the browser (long side 1280 px) before it goes anywhere
         function jpeg(src, max) {
