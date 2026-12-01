@@ -33,8 +33,8 @@
     const down = y > lastY + 4;
     const up = y < lastY - 4;
     const busy = (nav && nav.classList.contains("is-open")) || (drop && drop.open) || header.contains(document.activeElement);
-    if (up || y <= HIDE_AFTER || busy) header.classList.remove("is-away");
-    else if (down) header.classList.add("is-away");
+    /* The header stays in view: he wants the menu and phone number always at the top. */
+    if (up || down || y <= HIDE_AFTER || busy) header.classList.remove("is-away");
     if (down || up) lastY = y;
   };
   window.addEventListener("scroll", update, { passive: true });
