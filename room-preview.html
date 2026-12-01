@@ -267,6 +267,7 @@
 
           <div class="rp__go">
             <button class="btn btn--primary btn--lg" type="submit">Design my space</button>
+            <p class="rp__hint">Two ideas a day for each customer.</p>
             <p class="err" id="rp-err" role="alert" hidden></p>
           </div>
         </form>
@@ -286,6 +287,7 @@
             </div>
           </figure>
           <p class="rp__note">This picture was made by AI from your photo. It is a concept to help you choose a direction. It is not a design, a drawing, or a promise of the finished space.</p>
+          <p class="rp__note" id="rp-last" hidden>That's your two ideas for today. Like one? Send it to us and we will take it from there.</p>
           <div class="rp__send">
             <button class="btn btn--primary" type="button" id="rp-send">Send this idea to YALLA</button>
             <button class="btn btn--quiet" type="button" id="rp-again">Try another look</button>
@@ -307,7 +309,7 @@
         };
         var TYPES = { kitchen: "Kitchen remodel", bathroom: "Bathroom remodel", living: "Whole-home remodel", bedroom: "Whole-home remodel", basement: "Basement finishing",
                       office: "Commercial build-out", store: "Retail or restaurant build-out", restaurant: "Retail or restaurant build-out", other: "Something else" };
-        var MOST = 6;                      // previews in one visit
+        var PER_DAY = 2;                   // pictures a day for one customer (his rule, 2026-12-01); the script also allows 2 a day per photo
         var photo = null;                  // the visitor's photo, made smaller: { url: data URL, w, h }
         var made = null;                   // the concept picture as a JPEG data URL, and the choices it was made with
         function pick(name) { var el = root.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
@@ -323,11 +325,14 @@
           }
           p.hidden = !text;
         }
-        function used(add) {
-          var n = 0;
-          try { n = parseInt(sessionStorage.getItem("yalla-previews") || "0", 10) || 0; if (add) sessionStorage.setItem("yalla-previews", String(n + 1)); } catch (err) {}
-          return n;
+        function used(add) {               // pictures made today in this browser (kept after the tab is closed)
+          var day = new Date().toDateString(), t = null;
+          try { t = JSON.parse(localStorage.getItem("yalla-dys") || "null"); } catch (err) {}
+          if (!t || t.day !== day) t = { day: day, n: 0 };
+          if (add) { t.n += 1; try { localStorage.setItem("yalla-dys", JSON.stringify(t)); } catch (err) {} }
+          return t.n;
         }
+        var DONE = "That's your two ideas for today. Send us the one you like and we will take it from there.";
 
         // ----- the photo: made smaller in the browser (long side 1280 px) before it goes anywhere
         function jpeg(src, max) {
@@ -375,7 +380,7 @@
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           if (!photo) { say("Add a photo of the space first."); return; }
-          if (used() >= MOST) { say("That's the limit for now. Send us the one you like and we will take it from there.", true); return; }
+          if (used() >= PER_DAY) { say(DONE, true); return; }
           if (!root.getAttribute("data-endpoint")) { say("Design your space isn't available yet. You can still send us your photo.", true); return; }
           var choice = { room: pick("rp-room"), style: pick("rp-style"), colors: pick("rp-colors") };
           say("");
@@ -385,12 +390,14 @@
             .then(function (j) {
               if (!j.ok || !j.data) {
                 var why = String(j.error || "");
-                throw new Error(/too many/.test(why) ? "full" : /^(off|unknown action|not allowed)$/.test(why) ? "off" : "failed");
+                throw new Error(/too many/.test(why) ? "full" : /photo limit/.test(why) ? "mine" : /^(off|unknown action|not allowed)$/.test(why) ? "off" : "failed");
               }
               return jpeg("data:" + (j.type || "image/jpeg") + ";base64," + j.data, 1280);     // as a JPEG, so it can be saved and sent on
             })
             .then(function (p) {
-              used(true);
+              var last = used(true) >= PER_DAY;
+              $("rp-again").hidden = last;
+              $("rp-last").hidden = !last;
               made = { url: p.url, choice: choice };
               $("rp-stage").style.setProperty("--ratio", photo.w + "/" + photo.h);
               $("rp-before").src = photo.url;
@@ -406,6 +413,7 @@
               busy.hidden = true; form.hidden = false;
               var m = err && err.message;
               if (m === "off") say("Design your space isn't available yet. You can still send us your photo.", true);
+              else if (m === "mine") say(DONE, true);
               else if (m === "full") say("Design your space has reached its limit for today. Try again tomorrow, or send us your photo.", true);
               else say("That did not work this time. Try again, or send us your photo.", true);
             });
