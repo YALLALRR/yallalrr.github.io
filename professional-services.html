@@ -461,7 +461,7 @@
     </div>
     <div class="footer__base">
       <span>&copy; <span id="year">2026</span> YALLA</span>
-
+      <span class="footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms</a></span>
       <a href="#top">Back to top</a>
     </div>
   </div>
@@ -683,7 +683,7 @@
   };
 
   const mailLink = byId("ps-mailto");
-  const finish = (subject, type, name, rows, files) => {
+  const finish = (subject, type, name, email, rows, files) => {
     const fileNames = files.map((f) => f.file.name);
     const shown = rows.filter((r) => r[1]).map((r) => r[0] + ": " + r[1]).join("\n");
     const body = shown + (fileNames.length ? "\nFiles to attach: " + fileNames.join(", ") : "");
@@ -704,7 +704,7 @@
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    window.yallaSubmit(done, type, name, subject.toUpperCase() + " (from the website)\n" + shown, files);
+    window.yallaSubmit(done, type, name, subject.toUpperCase() + " (from the website)\n" + shown, files, email);
   };
 
   forms.call.addEventListener("submit", (e) => {
@@ -717,7 +717,7 @@
     c.check("c-issue", val("c-issue").length > 2, "Tell us briefly what’s going on.");
     if (c.first()) { c.first().focus(); return; }
     const trade = picked(forms.call, "c-trade")[0] || "";
-    finish("Service call" + (trade ? ": " + trade : ""), "Service call" + (trade ? ", " + trade : ""), val("c-name"), [
+    finish("Service call" + (trade ? ": " + trade : ""), "Service call" + (trade ? ", " + trade : ""), val("c-name"), val("c-email"), [
       ["Request", "Service call"],
       ["Service", trade],
       ["Property", picked(forms.call, "c-prop")[0]],
@@ -739,7 +739,7 @@
     c.check("p-email", emailOk(val("p-email")), "That email address doesn’t look right.");
     if (!trades.length) { $('input[name="p-trade"]', forms.plan).focus(); return; }
     if (c.first()) { c.first().focus(); return; }
-    finish("Planned work: " + trades.join(", "), "Planned work, " + trades.join(" and "), val("p-name"), [
+    finish("Planned work: " + trades.join(", "), "Planned work, " + trades.join(" and "), val("p-name"), val("p-email"), [
       ["Request", "Planned work"],
       ["Services", trades.join(", ")],
       ["Property", picked(forms.plan, "p-prop")[0]],

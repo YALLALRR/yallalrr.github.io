@@ -295,7 +295,8 @@
 
         <div class="sv__done" id="sv-booked" hidden>
           <h3 id="sv-booked-title" tabindex="-1">Your request is in.</h3>
-          <p>This is not a confirmed visit yet. We will confirm one of these times as soon as possible<span id="sv-booked-how"></span>.</p>
+          <p>Thank you. We received your request. This is not a confirmed visit yet. We will confirm one of these times as soon as possible<span id="sv-booked-how"></span>.</p>
+          <p id="sv-receipt" hidden>We also emailed you a note that your request arrived.</p>
           <ol class="sv__list" id="sv-booked-when"></ol>
           <p id="sv-booked-where"></p>
           <p>Need to change something? Call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
@@ -483,6 +484,7 @@
               list.textContent = "";
               (j.times || picks.map(sayPick)).forEach(function (w) { var li = document.createElement("li"); li.textContent = w; list.appendChild(li); });
               $("sv-booked-how").textContent = email ? ", by email to " + email + " or by phone" : ", by phone";
+              $("sv-receipt").hidden = !j.receipt;       // the script emailed the customer a note that the request arrived
               $("sv-booked-where").textContent = "Where: " + where + ".";
               $("sv-status").textContent = "";
               $("sv-review").hidden = true;
@@ -708,7 +710,7 @@
     </div>
     <div class="footer__base">
       <span>&copy; <span id="year">2026</span> YALLA</span>
-
+      <span class="footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms</a></span>
       <a href="#top">Back to top</a>
     </div>
   </div>
@@ -817,7 +819,7 @@
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body);
+    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body, null, email);
   });
   byId("quote-restart").addEventListener("click", () => {
     form.reset();

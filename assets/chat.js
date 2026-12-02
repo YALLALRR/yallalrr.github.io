@@ -315,7 +315,7 @@
     if (!window.yallaSend) return byHand("Your request is written and ready to go. ");
     reply("Sending your request…");
     window.yallaSend(r.svc + (r.call ? " service call" : ""), r.name, sum).then(
-      () => reply({ t: "Thanks, we got your request. " + SPEED + (r.call ? " " + SAME : ""), sum: sum, subj: subj, kind: "sent" }, chips),
+      () => reply({ t: "Thank you. We received your request. " + SPEED + (r.call ? " " + SAME : ""), sum: sum, subj: subj, kind: "sent" }, chips),
       () => byHand("That did not go through, so please send it yourself. "));
   };
   const step = (text) => {

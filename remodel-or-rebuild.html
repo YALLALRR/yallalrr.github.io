@@ -409,7 +409,7 @@
     </div>
     <div class="footer__base">
       <span>&copy; <span id="year">2026</span> YALLA</span>
-
+      <span class="footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms</a></span>
       <a href="#top">Back to top</a>
     </div>
   </div>
@@ -518,7 +518,7 @@
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body);
+    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body, null, email);
   });
   byId("quote-restart").addEventListener("click", () => {
     form.reset();

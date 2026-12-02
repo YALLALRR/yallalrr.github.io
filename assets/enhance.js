@@ -26,21 +26,21 @@
   };
   /* type: what goes in the folder name ("Kitchen remodel"); name: the customer's name;
      summary: the whole request as text; files: [{kind: "photos" | "inspiration" | "sketch", file: File}] */
-  window.yallaSend = (type, name, summary, files) => {
+  window.yallaSend = (type, name, summary, files, email) => {
     if (!INBOX.url) return Promise.reject(new Error("off"));
     let missed = 0;                                    /* files that did not arrive; the request itself still goes */
-    return post({ action: "start", data: { name, type }, summary }).then((box) =>
+    return post({ action: "start", data: { name, type, email: email || "" }, summary }).then((box) =>
       (files || []).reduce((chain, f) => chain.then(() => toBase64(f.file).then((data) =>
         post({ action: "file", id: box.id, key: box.key, kind: f.kind, name: f.file.name, type: f.file.type || "application/octet-stream", data }))
           .catch(() => { missed += 1; })), Promise.resolve())
         .then(() => post({ action: "finish", id: box.id, key: box.key }))
-        .then(() => ({ missed })));
+        .then((end) => ({ missed, receipt: !!end.receipt })));     /* receipt: the script emailed the customer a confirmation */
   };
   /* The panel shown after a form is sent: its heading and the [data-sent-text] line say how it went.
      If sending fails, the panel's email link and phone number are the way to reach us. */
   const SENT = {
     wait: ["Sending your request…", "One moment."],
-    ok: ["Thanks, we got your request", "We will contact you as soon as possible. Most service calls are scheduled or done the same day."],
+    ok: ["Thank you. We received your request.", "We will contact you as soon as possible. Most service calls are scheduled or done the same day."],
     no: ["That did not go through", "Please email it to us, or call or text us. Your request is below."]
   };
   const showSent = (panel, state) => {
@@ -49,11 +49,12 @@
     if (p) p.textContent = SENT[state][1];
     panel.classList.toggle("is-failed", state === "no");
   };
-  window.yallaSubmit = (panel, type, name, summary, files) => {
+  window.yallaSubmit = (panel, type, name, summary, files, email) => {
     showSent(panel, "wait");
-    return window.yallaSend(type, name, summary, files).then((r) => {
+    return window.yallaSend(type, name, summary, files, email).then((r) => {
       showSent(panel, "ok");
       const p = panel.querySelector("[data-sent-text]");
+      if (p && r.receipt) p.textContent += " We also emailed you a confirmation.";
       if (p && r.missed) p.textContent += " " + (r.missed === 1 ? "One file" : r.missed + " files") + " did not come through. Please email " + (r.missed === 1 ? "it" : "them") + " to us.";
       return true;
     }, () => { showSent(panel, "no"); return false; });

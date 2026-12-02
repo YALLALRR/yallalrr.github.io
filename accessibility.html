@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility | YALLA</title>
+<meta name="description" content="How YALLA makes this website usable for everyone, how it was checked, and how to tell us about a problem.">
+<meta name="theme-color" content="#07080b">
+<!-- seo -->
+<link rel="canonical" href="https://YALLA-LRR.COM/accessibility.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YALLA">
+<meta property="og:title" content="Accessibility | YALLA">
+<meta property="og:description" content="How YALLA makes this website usable for everyone, how it was checked, and how to tell us about a problem.">
+<meta property="og:url" content="https://YALLA-LRR.COM/accessibility.html">
+<meta property="og:image" content="https://YALLA-LRR.COM/assets/projects/custom-great-room.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://YALLA-LRR.COM/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://YALLA-LRR.COM/services.html"}, {"@type": "ListItem", "position": 3, "name": "Accessibility", "item": "https://YALLA-LRR.COM/accessibility.html"}]}</script>
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231247c9'/%3E%3Cpath d='M5 18 16 8l11 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2.2 2.2 3.9-4.2"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" aria-label="YALLA, home page">
+      <img class="brand__logo" src="assets/logo-light.svg" width="420" height="137" alt="YALLA">
+      <span class="brand__tag">Remodel<br>&amp; Design</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a class="header__call" href="tel:+19135654455"><svg class="i"><use href="#i-phone"/></svg><span>913-565-4455</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <details class="nav__drop">
+        <summary>Services</summary>
+        <div class="nav__panel">
+          <div class="nav__group">
+            <p>Residential</p>
+            <a href="kitchen-remodeling.html">Kitchen remodeling</a>
+            <a href="bathroom-remodeling.html">Bathroom remodeling</a>
+            <a href="basement-finishing.html">Basement finishing</a>
+            <a href="home-additions.html">Home additions</a>
+            <a href="whole-home-remodeling.html">Whole-home remodeling</a>
+            <a href="custom-homes.html">Custom homes &amp; barndominiums</a>
+          </div>
+          <div class="nav__group">
+            <p>Commercial &amp; multi-family</p>
+            <a href="commercial-build-outs.html">Tenant finish &amp; office build-outs</a>
+            <a href="retail-restaurant-build-outs.html">Retail &amp; restaurant build-outs</a>
+            <a href="multi-family-renovations.html">Multi-family renovations</a>
+            <a href="capex-projects.html">CapEx projects</a>
+          </div>
+          <div class="nav__group">
+            <p>Construction &amp; service</p>
+            <a href="construction.html">Decks, framing &amp; siding</a>
+            <a href="deck-builder.html">Deck builder</a>
+            <a href="garage-upgrades.html">Garage upgrades</a>
+            <a href="demolition-cleanup.html">Demolition &amp; cleanup</a>
+            <a href="professional-services.html">Plumbing, electrical, HVAC &amp; handyman</a>
+            <a href="plumber.html">Plumber</a>
+            <a href="electrician.html">Electrician</a>
+            <a href="heating-cooling.html">Heating &amp; cooling</a>
+            <a href="handyman.html">Handyman</a>
+          </div>
+          <div class="nav__group">
+            <p>Tools &amp; guides</p>
+            <a href="instant-budget.html">Instant budget</a>
+            <a href="room-preview.html">Design your space</a>
+            <a href="schedule-visit.html">Schedule a visit</a>
+            <a href="project-planner.html">Plan your project</a>
+            <a href="design-build.html">What is design-build?</a>
+            <a href="remodel-or-rebuild.html">Remodel or rebuild?</a>
+            <a href="questions-to-ask-a-contractor.html">Questions to ask a contractor</a>
+            <a href="service-area.html">Service area</a>
+          </div>
+          <a class="nav__all" href="services.html">All services <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
+      <a href="index.html#projects">Projects</a>
+      <a href="construction.html">Construction</a>
+      <a href="professional-services.html">Pro services</a>
+      <a class="nav__tel" href="tel:+19135654455"><svg class="i"><use href="#i-phone"/></svg>913-565-4455</a>
+      <a class="btn btn--ghost btn--sm nav__express" href="professional-services.html#service-call">Express service</a>
+      <a class="btn btn--primary btn--sm" href="index.html#estimate">Get an estimate</a>
+    </nav>
+    <nav class="quick" aria-label="Main links">
+      <a class="quick__express" href="professional-services.html#service-call">Express service</a>
+      <a href="services.html">Services</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="construction.html">Construction</a>
+      <a href="professional-services.html">Pro services</a>
+      <a class="quick__cta" href="index.html#estimate">Get an estimate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <ol class="crumbs" aria-label="You are here"><li><a href="index.html">Home</a></li><li aria-current="page">Accessibility</li></ol>
+        <p class="eyebrow">Accessibility</p>
+        <h1><span class="tx-chrome">A website</span> <span class="tx-blue">everyone can use.</span></h1>
+        <p class="lead">We want every visitor to be able to read this website, use its tools, and reach us.</p>
+        <div class="hero__cta">
+          <a class="btn btn--bright btn--lg" href="index.html">Back to the home page <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="tel:+19135654455"><svg class="i"><use href="#i-phone"/></svg> Call 913-565-4455</a>
+        </div>
+        <div class="hero__meta">
+          <p class="hero__proof"><strong>40+</strong> <span>years of experience</span></p>
+          <p class="hero__proof"><svg class="i"><use href="#i-shield"/></svg><span>Licensed &amp; insured</span></p>
+          <p class="hero__proof"><svg class="i"><use href="#i-house"/></svg><span>Family owned &amp; operated</span></p>
+        </div>
+
+      </div>
+
+      <aside class="sheet" aria-label="Reach us directly">
+        <div class="sheet__head"><span>Reach us directly</span><svg class="i"><use href="#i-phone"/></svg></div>
+        <dl>
+          <div><dt>Call or text</dt><dd>913-565-4455</dd></div>
+          <div><dt>Email</dt><dd>UV@YALLA-LRR.COM</dd></div>
+          <div><dt>Area</dt><dd>Kansas City metro</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="text">
+    <div class="wrap legal">
+      <h2>The standard we aim for</h2>
+      <p>We build this website to follow the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. Anything that falls short of it is a problem we want to fix.</p>
+      <h2>What is in place</h2>
+      <ul><li>Text has enough contrast to read.</li><li>The whole website works with a keyboard.</li><li>Every picture has a description for screen readers.</li><li>Form fields are labeled, so your browser can fill them in for you.</li><li>The website follows your device&rsquo;s &quot;reduce motion&quot; setting, and the moving list of services has a pause button.</li><li>Text can be enlarged and spaced out without cutting anything off.</li></ul>
+      <h2>How it was checked</h2>
+      <p>In December 2026 every page was checked with an automated accessibility scan (axe), on a computer and on a phone, and by hand with a keyboard. This is our own check, not an outside certification.</p>
+      <p>The website relies on HTML, CSS, and JavaScript, and is made for current versions of the common browsers.</p>
+      <h2>Known limits</h2>
+      <p>The deck designer and Design your space make pictures. Each picture has a short description, but a description cannot say everything a picture shows. If a tool does not work for you, call or text us and we will go through it with you.</p>
+      <h2>Everything can be done by phone</h2>
+      <p>Anything this website does, we can do with you by phone, text, or email: an estimate, a service call, or a site visit.</p>
+      <h2>Tell us about a problem</h2>
+      <p>Email <a href="mailto:uv@yalla-lrr.com">UV@YALLA-LRR.COM</a> or call or text <a href="tel:+19135654455">913-565-4455</a>. Tell us which page and what went wrong. We will contact you as soon as possible and fix what we can.</p>
+      <p class="legal__date">Last updated: December 1, 2026</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <strong>YALLA</strong>
+        <span>Remodel &amp; Design</span>
+        <p>Residential, multi-family, commercial, and retail across the Kansas City metro. No project is too small or too big. Family owned and operated, local to Kansas City. Licensed and insured, with more than 40 years of experience. Every month, a percentage of what we earn goes to nonprofit organizations.</p>
+      </div>
+      <div class="footer__col">
+        <h2>Residential</h2>
+        <a href="kitchen-remodeling.html">Kitchen remodeling</a>
+        <a href="bathroom-remodeling.html">Bathroom remodeling</a>
+        <a href="basement-finishing.html">Basement finishing</a>
+        <a href="home-additions.html">Home additions</a>
+        <a href="whole-home-remodeling.html">Whole-home remodeling</a>
+        <a href="custom-homes.html">Custom homes &amp; barndominiums</a>
+      </div>
+      <div class="footer__col">
+        <h2>Commercial &amp; multi-family</h2>
+        <a href="commercial-build-outs.html">Tenant finish &amp; office build-outs</a>
+        <a href="retail-restaurant-build-outs.html">Retail &amp; restaurant build-outs</a>
+        <a href="multi-family-renovations.html">Multi-family renovations</a>
+        <a href="capex-projects.html">CapEx projects</a>
+      </div>
+      <div class="footer__col">
+        <h2>Construction &amp; service</h2>
+        <a href="construction.html">Decks, framing &amp; siding</a>
+        <a href="deck-builder.html">Deck builder</a>
+        <a href="garage-upgrades.html">Garage upgrades</a>
+        <a href="demolition-cleanup.html">Demolition &amp; cleanup</a>
+        <a href="professional-services.html">Plumbing, electrical, HVAC &amp; handyman</a>
+        <a href="plumber.html">Plumber</a>
+        <a href="electrician.html">Electrician</a>
+        <a href="heating-cooling.html">Heating &amp; cooling</a>
+        <a href="handyman.html">Handyman</a>
+      </div>
+      <div class="footer__col">
+        <h2>Tools &amp; guides</h2>
+        <a href="instant-budget.html">Instant budget</a>
+        <a href="room-preview.html">Design your space</a>
+        <a href="schedule-visit.html">Schedule a visit</a>
+        <a href="project-planner.html">Plan your project</a>
+        <a href="design-build.html">What is design-build?</a>
+        <a href="remodel-or-rebuild.html">Remodel or rebuild?</a>
+        <a href="questions-to-ask-a-contractor.html">Questions to ask a contractor</a>
+        <a href="service-area.html">Service area</a>
+      </div>
+      <div class="footer__col">
+        <h2>Explore</h2>
+        <a href="services.html">All services</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#estimate">Get an estimate</a>
+      </div>
+      <div class="footer__col">
+        <h2>Contact</h2>
+        <a href="tel:+19135654455">913-565-4455</a>
+        <a href="mailto:UV@YALLA-LRR.COM">UV@YALLA-LRR.COM</a>
+        <span>Kansas City metro</span>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>&copy; <span id="year">2026</span> YALLA</span>
+      <span class="footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms</a></span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const byId = (id) => document.getElementById(id);
+  const EMAIL = "UV@YALLA-LRR.COM";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasIO = "IntersectionObserver" in window;
+
+  /* Header */
+  const header = $(".header");
+  const onScroll = () => header.classList.toggle("is-stuck", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* Mobile menu */
+  const menuBtn = $(".menu-btn");
+  const nav = $("#nav");
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".header")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+  });
+
+  /* Scroll reveal */
+  const reveals = $$("[data-reveal]");
+  if (hasIO && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  }
+
+  byId("year").textContent = new Date().getFullYear();
+
+  /* Estimate form (not on every page) */
+  const form = byId("quote");
+  if (!form) return;
+  const done = byId("quote-done");
+  const card = form.parentElement;
+  const mailLink = byId("quote-mailto");
+  const val = (id) => byId(id).value.trim();
+  const setSelect = (id, text) => {
+    const el = byId(id);
+    Array.from(el.options).forEach((option, i) => { if (option.text === text) el.selectedIndex = i; });
+  };
+  const showForm = () => { form.hidden = false; done.hidden = true; };
+  const setErr = (id, msg) => { const el = byId(id); el.textContent = msg || ""; el.hidden = !msg; };
+
+  /* Links that lead into the form with the service already chosen */
+  $$("a[data-service]").forEach((a) => a.addEventListener("click", () => {
+    setSelect("q-service", a.dataset.service);
+    showForm();
+  }));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let first = null;
+    const check = (id, ok, msg) => {
+      const input = byId(id);
+      input.setAttribute("aria-invalid", String(!ok));
+      setErr("err-" + id, ok ? "" : msg);
+      if (!ok && !first) first = input;
+    };
+    const email = val("q-email");
+    check("q-name", val("q-name").length > 1, "Please add your name so we know who to ask for.");
+    check("q-phone", val("q-phone").replace(/\D/g, "").length >= 10, "Enter a phone number with area code so we can reach you.");
+    check("q-email", !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), "That email address doesn’t look right.");
+    if (first) { first.focus(); return; }
+    const body = [
+      ["Service", val("q-service")],
+      ["Property", val("q-type")],
+      ["Timing", val("q-when")],
+      ["Name", val("q-name")],
+      ["Phone", val("q-phone")],
+      ["Email", email],
+      ["Details", val("q-details")]
+    ].filter((row) => row[1]).map((row) => row[0] + ": " + row[1]).join("\n");
+    mailLink.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Estimate request: " + val("q-service"))
+      + "&body=" + encodeURIComponent(body + "\n");
+    byId("quote-summary").textContent = body;
+    if (!window.yallaSubmit) { window.location.href = mailLink.href; return; }   /* the page's helper did not load: email as before */
+    form.hidden = true;
+    done.hidden = false;
+    $("h3", done).focus({ preventScroll: true });
+    const top = card.getBoundingClientRect().top;
+    if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
+    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body, null, email);
+  });
+  byId("quote-restart").addEventListener("click", () => {
+    form.reset();
+    $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
+    ["err-q-name", "err-q-phone", "err-q-email"].forEach((id) => setErr(id, ""));
+    showForm();
+    byId("quote-title").focus({ preventScroll: true });
+  });
+
+  /* Mobile call bar hides while the form is on screen */
+  const dock = byId("dock");
+  if (hasIO) {
+    new IntersectionObserver((entries) => {
+      dock.classList.toggle("is-hidden", entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(byId("estimate"));
+  }
+})();
+</script>
+<script src="assets/enhance.js" defer></script>
+<script src="assets/chat.js" defer></script>
+</body>
+</html>
