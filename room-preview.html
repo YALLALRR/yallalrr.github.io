@@ -173,6 +173,15 @@
         .rp__dim input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,71,201,.16)}
         .rp__dim i{font-style:normal;font-size:.9rem;color:var(--ink-3)}
         .rp__area{min-height:1.3em;margin-top:.6rem;font-weight:700;color:var(--blue)}
+        .rp__walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem 1rem;margin-top:.9rem}
+        @media (max-width:560px){.rp__walls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .rp__walls label{display:block;font-weight:700;font-size:.95rem}
+        .rp__walls input{width:100%;min-width:0;margin-top:.3rem;padding:.7rem .4rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;text-align:center}
+        .rp__walls input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,71,201,.16)}
+        .rp__price{margin-top:1rem;padding:.9rem 1rem;border-radius:12px;background:#f1f5ff;border:1px solid var(--blue-200)}
+        .rp__price b{display:block;font-family:var(--font-display);font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.15;color:var(--blue)}
+        .rp__price small{display:block;margin-top:.25rem;font-size:.95rem;color:var(--ink-2)}
+        .rp__kgo{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
         .rp__tips{margin:.7rem 0 0;padding-left:1.2rem;color:var(--ink-2)}
         .rp__tips li + li{margin-top:.25rem}
         .rp__pick{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
@@ -216,6 +225,7 @@
               <label class="chip"><input type="radio" name="rp-room" value="restaurant"><span>Restaurant</span></label>
               <label class="chip"><input type="radio" name="rp-room" value="other"><span>Another space</span></label>
             </div>
+            <p class="rp__hint" id="rp-kjump"><a href="#rp-kit">Kitchen: get a starting price from your cabinet walls, in step 5.</a></p>
           </div>
 
           <div class="rp__card">
@@ -265,6 +275,27 @@
             <p class="rp__area" id="rp-area" aria-live="polite"></p>
           </div>
 
+          <div class="rp__card" id="rp-kit">
+            <h3><span class="rp__n">5</span> Kitchen cabinets: a starting price <i class="rp__opt">(optional)</i></h3>
+            <p class="rp__hint">Measure each wall that has cabinets from end to end, straight through the range, the refrigerator, and the sink. Leave a wall empty if it has no cabinets. A 10 ft wall counts as 20 linear ft: base cabinets plus upper cabinets.</p>
+            <div class="rp__walls">
+              <label>Wall 1 (ft)<input id="rp-k1" type="number" inputmode="decimal" min="0" max="40" step="0.5"></label>
+              <label>Wall 2 (ft)<input id="rp-k2" type="number" inputmode="decimal" min="0" max="40" step="0.5"></label>
+              <label>Wall 3 (ft)<input id="rp-k3" type="number" inputmode="decimal" min="0" max="40" step="0.5"></label>
+              <label>Island length (ft)<input id="rp-kil" type="number" inputmode="decimal" min="0" max="20" step="0.5"></label>
+              <label>Island width (ft)<input id="rp-kiw" type="number" inputmode="decimal" min="2" max="8" step="0.5" value="3"></label>
+            </div>
+            <p class="rp__hint" id="rp-kover" role="status" hidden></p>
+            <div id="rp-kout" hidden>
+              <p class="rp__price" id="rp-kprice" role="status" aria-live="polite"><b></b><small></small></p>
+              <p class="rp__hint">This is a starting price, not a quote. It changes with the cabinets you choose. Your written estimate sets the all-inclusive price before work begins.</p>
+              <div class="rp__kgo">
+                <button class="btn btn--quiet" type="button" id="rp-ksend">Send this price to YALLA</button>
+                <a class="btn btn--quiet" href="instant-budget.html#budget">Open the instant budget</a>
+              </div>
+            </div>
+          </div>
+
           <div class="rp__go">
             <button class="btn btn--primary btn--lg" type="submit">Design my space</button>
             <p class="rp__hint">Two ideas a day for each customer.</p>
@@ -287,6 +318,7 @@
             </div>
           </figure>
           <p class="rp__note">This picture was made by AI from your photo. It is a concept to help you choose a direction. It is not a design, a drawing, or a promise of the finished space.</p>
+          <p class="rp__note" id="rp-out-price" hidden></p>
           <p class="rp__note" id="rp-last" hidden>That's your two ideas for today. Like one? Send it to us, add as many photos and ideas as you like, and we will take it from there.</p>
           <div class="rp__send">
             <button class="btn btn--primary" type="button" id="rp-send">Send this idea to YALLA</button>
@@ -396,6 +428,8 @@
             })
             .then(function (p) {
               var last = used(true) >= PER_DAY;
+              $("rp-out-price").textContent = kit && choice.room === "kitchen" ? "Kitchen cabinets: " + kit.big + ". A starting price, not a quote." : "";
+              $("rp-out-price").hidden = !$("rp-out-price").textContent;
               $("rp-again").hidden = last;
               $("rp-last").hidden = !last;
               made = { url: p.url, choice: choice };
@@ -426,6 +460,49 @@
           form.scrollIntoView({ block: "start" });
         });
 
+        // ----- kitchens only: the walls with cabinets give a starting price, by the same rule as the instant budget
+        var PRICE = {"deck":{"wood":57.73,"composite":90.7031,"step_sqft":4,"cedar_over_wood":1.25,"tone_over_wood":1.1},"kitchen":{"per_linear_ft":770,"rows":2,"island_width":3}}, kit = null;        // kit: the price and its lines, once walls are entered
+        function knum(id, low, high, fallback) { var v = parseFloat($(id).value); return isFinite(v) ? Math.min(high, Math.max(low, v)) : fallback; }
+        function lf(n) { return (Math.round(n * 10) / 10) + (n === 1 ? " linear foot" : " linear ft"); }
+        function dollars(n) { return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+        function kitchen() {
+          var on = pick("rp-room") === "kitchen", over = "";
+          $("rp-kit").hidden = $("rp-kjump").hidden = !on;
+          kit = null;
+          if (on) {
+            var k = PRICE.kitchen || {}, w = [knum("rp-k1", 0, 40, 0), knum("rp-k2", 0, 40, 0), knum("rp-k3", 0, 40, 0)], walls = w[0] + w[1] + w[2];
+            var wide = k.island_width || 3, il = knum("rp-kil", 0, 20, 0), iw = knum("rp-kiw", 2, 8, wide);
+            var island = il * Math.max(iw, wide) / wide;      // an island of the usual width counts at its length; a wider one counts by its area
+            var counted = walls * (k.rows || 2) + island;     // base cabinets and upper cabinets, straight through the appliances
+            var start = Math.round(counted * (k.per_linear_ft || 0) / 100) * 100;
+            if (start) {
+              kit = { big: "Starting at " + dollars(start), lines: ["Cabinet walls: " + w.filter(function (x) { return x; }).map(function (x) { return x + " ft"; }).join(", ")]
+                .concat(il ? ["Island: " + il + " ft by " + iw + " ft"] : []).concat(["Cabinets counted: " + lf(counted) + ", base and upper", "Starting price shown on the website: Starting at " + dollars(start)]) };
+              $("rp-kprice").firstChild.textContent = kit.big;
+              $("rp-kprice").lastChild.textContent = lf(counted) + " of cabinets counted, base and upper";
+            }
+            Array.prototype.forEach.call($("rp-kit").querySelectorAll('input[type="number"]'), function (el) {     // a number above the top of its box: say that the price uses the top
+              var v = parseFloat(el.value), hi = parseFloat(el.max);
+              if (!over && isFinite(v) && v > hi) over = el.parentNode.firstChild.textContent.replace(/\s*\(ft\)/, "") + ": this tool goes up to " + hi + " ft, so the price uses " + hi + " ft. For a bigger kitchen, send us the details and we will price it.";
+            });
+          }
+          $("rp-kout").hidden = !kit;
+          $("rp-kover").textContent = over; $("rp-kover").hidden = !over;
+        }
+        root.addEventListener("input", kitchen);
+        root.addEventListener("change", function (e) {          // a number outside its box is brought back in when the visitor leaves the box
+          var el = e.target, v = el && el.type === "number" && el.closest("#rp-kit") ? parseFloat(el.value) : NaN;
+          if (isFinite(v) && v < parseFloat(el.min)) el.value = el.min;
+          if (isFinite(v) && v > parseFloat(el.max)) el.value = el.max;
+          kitchen();
+        });
+        kitchen();
+        $("rp-ksend").addEventListener("click", function () {   // the price alone, without a picture, goes to the project planner
+          if (!kit) return;
+          try { sessionStorage.setItem("yalla-design", JSON.stringify({ type: "Kitchen remodel", text: ["KITCHEN STARTING PRICE (from Design your space on the website)"].concat(kit.lines).join("\n"), budget: kit.big + " (kitchen starting price)", files: [] })); } catch (err) {}
+          location.href = "project-planner.html#planner";
+        });
+
         // ----- the room size (optional): shown back as square feet, and sent along with the idea
         function part(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
         function size() {
@@ -452,9 +529,10 @@
           var sizeLine = room ? "Size: " + [["length ", room.l], ["width ", room.w], ["ceiling ", room.h]].map(function (d) { var t = written(d[1]); return t ? d[0] + t : ""; }).filter(Boolean).join(", ") : "";
           var pack = {
             type: TYPES[c.room] || "Something else",
-            text: ["DESIGN YOUR SPACE (from the website)", "Space: " + WORDS[c.room], "Look: " + WORDS[c.style] + ", " + WORDS[c.colors]].concat(sizeLine ? [sizeLine] : []).concat([
+            text: ["DESIGN YOUR SPACE (from the website)", "Space: " + WORDS[c.room], "Look: " + WORDS[c.style] + ", " + WORDS[c.colors]].concat(sizeLine ? [sizeLine] : []).concat(kit && c.room === "kitchen" ? kit.lines : []).concat([
                    "The concept picture is under Inspiration and my photo of the space is under Photos."]).join("\n"),
             room: room ? { name: WORDS[c.room], l: room.l, w: room.w, h: room.h } : null,
+            budget: kit && c.room === "kitchen" ? kit.big + " (kitchen starting price)" : "",
             files: [{ kind: "insp", name: "design-your-space-concept.jpg", data: made.url }, { kind: "photos", name: "space-photo.jpg", data: photo.url }]
           };
           function store() { try { sessionStorage.setItem("yalla-design", JSON.stringify(pack)); return true; } catch (err) { return false; } }
@@ -640,6 +718,7 @@
     </div>
     <div class="footer__base">
       <span>&copy; <span id="year">2026</span> YALLA</span>
+
       <a href="#top">Back to top</a>
     </div>
   </div>

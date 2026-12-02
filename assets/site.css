@@ -1013,3 +1013,15 @@ div.chat__card i{color:var(--ink-3)}
 @media (min-width:1024px){.header__in{height:auto;min-height:var(--header-h)}.nav{flex-wrap:wrap;justify-content:flex-end;row-gap:.25rem}}
 /* links in a checklist: the whole card is the link, so it is easy to tap */
 .checks a::before{content:"";position:absolute;inset:0;border-radius:14px}
+
+/* privacy, accessibility and terms: plain reading pages */
+.legal{max-width:46rem}
+.legal h2{margin-top:2.2rem;font-size:clamp(1.25rem,2.6vw,1.6rem)}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal ul{margin-top:.8rem;line-height:1.65;color:var(--ink-2)}
+.legal ul{padding-left:1.25rem}
+.legal li + li{margin-top:.45rem}
+.legal a{color:var(--blue);font-weight:600}
+.legal__date{margin-top:2.2rem;font-size:.92rem;color:var(--ink-3)}
+.footer__legal{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+@media (max-width:760px){.footer__legal a{display:inline-block;padding:.7rem 0}}
