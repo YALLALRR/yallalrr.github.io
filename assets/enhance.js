@@ -6,6 +6,59 @@
   const header = document.querySelector(".header");
   const nav = document.getElementById("nav");
 
+  /* YALLA's inbox: the Google script files each request in its own Drive folder (date, name, type)
+     and emails the owner a link to it. The line below is written by tools/build_site.py from content/site.json. */
+  const INBOX = {"url": "https://script.google.com/macros/s/AKfycbyDx82YThVwaICmQjgrBrzEuiyxmIWABElhmd87SWssH0zk421qlqsriQHho9tB4Lfy7g/exec", "key": "hXreUG4ywu92ZjFWowNPXh8Z"};
+  const toBase64 = (file) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] || "");
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+  const post = (body) => {
+    const ctl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 180000);
+    return fetch(INBOX.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ token: INBOX.key }, body)), signal: ctl ? ctl.signal : undefined })
+      .then((r) => r.json())
+      .then((j) => { clearTimeout(timer); if (!j || !j.ok) throw new Error((j && j.error) || "failed"); return j; },
+        (err) => { clearTimeout(timer); throw err; });
+  };
+  /* type: what goes in the folder name ("Kitchen remodel"); name: the customer's name;
+     summary: the whole request as text; files: [{kind: "photos" | "inspiration" | "sketch", file: File}] */
+  window.yallaSend = (type, name, summary, files) => {
+    if (!INBOX.url) return Promise.reject(new Error("off"));
+    let missed = 0;                                    /* files that did not arrive; the request itself still goes */
+    return post({ action: "start", data: { name, type }, summary }).then((box) =>
+      (files || []).reduce((chain, f) => chain.then(() => toBase64(f.file).then((data) =>
+        post({ action: "file", id: box.id, key: box.key, kind: f.kind, name: f.file.name, type: f.file.type || "application/octet-stream", data }))
+          .catch(() => { missed += 1; })), Promise.resolve())
+        .then(() => post({ action: "finish", id: box.id, key: box.key }))
+        .then(() => ({ missed })));
+  };
+  /* The panel shown after a form is sent: its heading and the [data-sent-text] line say how it went.
+     If sending fails, the panel's email link and phone number are the way to reach us. */
+  const SENT = {
+    wait: ["Sending your request…", "One moment."],
+    ok: ["Thanks, we got your request", "We will contact you as soon as possible. Most service calls are scheduled or done the same day."],
+    no: ["That did not go through", "Please email it to us, or call or text us. Your request is below."]
+  };
+  const showSent = (panel, state) => {
+    const h = panel.querySelector("h3"), p = panel.querySelector("[data-sent-text]");
+    if (h) h.textContent = SENT[state][0];
+    if (p) p.textContent = SENT[state][1];
+    panel.classList.toggle("is-failed", state === "no");
+  };
+  window.yallaSubmit = (panel, type, name, summary, files) => {
+    showSent(panel, "wait");
+    return window.yallaSend(type, name, summary, files).then((r) => {
+      showSent(panel, "ok");
+      const p = panel.querySelector("[data-sent-text]");
+      if (p && r.missed) p.textContent += " " + (r.missed === 1 ? "One file" : r.missed + " files") + " did not come through. Please email " + (r.missed === 1 ? "it" : "them") + " to us.";
+      return true;
+    }, () => { showSent(panel, "no"); return false; });
+  };
+
   /* Services menu: closes on a click outside it, on Escape, and after a link is chosen */
   const drop = document.querySelector(".nav__drop");
   if (drop) {
@@ -15,6 +68,24 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && drop.open) { drop.open = false; drop.querySelector("summary").focus(); }
     });
+  }
+
+  /* The moving list of services: a button stops it and starts it again (touch and keyboard have no hover) */
+  const ticker = document.querySelector(".ticker");
+  if (ticker) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ticker__pause";
+    const label = () => {
+      const off = ticker.classList.contains("is-paused");
+      b.setAttribute("aria-label", off ? "Start the moving list of services" : "Pause the moving list of services");
+      b.setAttribute("aria-pressed", String(off));
+    };
+    b.addEventListener("click", () => { ticker.classList.toggle("is-paused"); label(); });
+    label();
+    const track = ticker.querySelector(".ticker__track");      /* the list is decoration for screen readers; the button is not */
+    if (track && ticker.getAttribute("aria-hidden")) { ticker.removeAttribute("aria-hidden"); track.setAttribute("aria-hidden", "true"); }
+    ticker.append(b);
   }
 
   /* Scroll progress + header */

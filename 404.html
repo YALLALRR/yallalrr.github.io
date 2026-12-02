@@ -299,12 +299,13 @@
     mailLink.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Estimate request: " + val("q-service"))
       + "&body=" + encodeURIComponent(body + "\n");
     byId("quote-summary").textContent = body;
+    if (!window.yallaSubmit) { window.location.href = mailLink.href; return; }   /* the page's helper did not load: email as before */
     form.hidden = true;
     done.hidden = false;
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    mailLink.click();
+    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body);
   });
   byId("quote-restart").addEventListener("click", () => {
     form.reset();

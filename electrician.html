@@ -181,17 +181,18 @@
           </div>
           <div class="est__nav quick__send">
             <button class="btn btn--primary" type="submit" id="sr-sms" data-way="sms">Text this request</button>
-            <button class="btn btn--quiet" type="submit" id="sr-mail" data-way="mail">Email it</button>
+            <button class="btn btn--quiet" type="submit" id="sr-mail" data-way="web">Send without texting</button>
           </div>
-          <p class="est__note">Sending opens your text or email app with your request filled in. Or call <a href="tel:+19135654455">913-565-4455</a>.</p>
+          <p class="est__note" id="sr-how">Your request comes straight to us. &ldquo;Text this request&rdquo; also opens a text to us with it written. Or call <a href="tel:+19135654455">913-565-4455</a>.</p>
           <p class="est__note">Have photos of the problem? <a href="project-planner.html?project=electrician#planner">Send photos and measurements</a>.</p>
         </form>
 
         <div class="est__done" id="sr-done" hidden>
-          <h3 tabindex="-1">One last step: press send</h3>
-          <p>Your request is written and ready to go. Send it, and we will contact you as soon as possible.</p>
+          <h3 tabindex="-1">Sending your request&hellip;</h3>
+          <p data-sent-text>One moment.</p>
+          <p id="sr-texted" hidden>A text to us also opened with your request written. Send it too if you like.</p>
           <pre class="est__summary" id="sr-summary"></pre>
-          <p>Nothing opened? <a id="sr-again" href="tel:+19135654455">Open it again</a>, or call <a href="tel:+19135654455">913-565-4455</a>.</p>
+          <p>Prefer to write? <a id="sr-again" href="tel:+19135654455">Text it</a> or <a id="sr-email" href="mailto:UV@YALLA-LRR.COM">email it</a>, or call <a href="tel:+19135654455">913-565-4455</a>.</p>
           <div class="est__nav"><button class="btn btn--quiet" type="button" id="sr-restart">Start over</button></div>
         </div>
 
@@ -201,9 +202,13 @@
           if (!form) return;
           var $ = function (id) { return document.getElementById(id); };
           var TRADE = "Electrical", SMS = "+19135654455", MAIL = "mailto:UV@YALLA-LRR.COM", PAGE = "YALLA-LRR.COM/electrician.html";
-          // A phone sends a text; a computer has no texting app to open, so it gets the email button alone
-          var touch = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches), way = touch ? "sms" : "mail";
-          if (!touch) { $("sr-sms").hidden = true; $("sr-mail").className = "btn btn--primary"; $("sr-mail").textContent = "Email this request"; }
+          // Every request goes straight to YALLA's inbox. On a phone, "Text this request" also opens a text with it written;
+          // a computer has no texting app to open, so it gets one button.
+          var touch = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches), way = touch ? "sms" : "web";
+          if (!touch) {
+            $("sr-sms").hidden = true; $("sr-mail").className = "btn btn--primary"; $("sr-mail").textContent = "Send request";
+            $("sr-how").firstChild.textContent = "Your request comes straight to us. Or call ";
+          }
           [$("sr-sms"), $("sr-mail")].forEach(function (b) { b.addEventListener("click", function () { way = b.getAttribute("data-way"); }); });
           function val(id) { return $(id).value.trim(); }
           function check(id, ok, msg) {
@@ -223,14 +228,16 @@
             var rows = ["SERVICE REQUEST: " + TRADE, "Issue: " + val("sr-issue"), "How soon: " + (when ? when.value : ""), "Name: " + val("sr-name"), "Phone: " + val("sr-phone")];
             if (val("sr-where")) rows.push("Where: " + val("sr-where"));
             rows.push("From: " + PAGE);
-            var text = rows.join("\n"), again = $("sr-again");
-            again.href = way === "sms"
-              ? "sms:" + SMS + "?&body=" + encodeURIComponent(text)
-              : MAIL + "?subject=" + encodeURIComponent("Service request: " + TRADE) + "&body=" + encodeURIComponent(text + "\n");
+            var text = rows.join("\n"), again = $("sr-again"), sms = "sms:" + SMS + "?&body=" + encodeURIComponent(text);
+            var mail = MAIL + "?subject=" + encodeURIComponent("Service request: " + TRADE) + "&body=" + encodeURIComponent(text + "\n");
+            again.href = sms; $("sr-email").href = mail;
+            if (!window.yallaSubmit) { location.href = way === "sms" ? sms : mail; return; }      // the page's helper did not load: text or email as before
             $("sr-summary").textContent = text;
+            $("sr-texted").hidden = way !== "sms";
             form.hidden = true; $("sr-done").hidden = false;
             var h = $("sr-done").querySelector("h3"); if (h) h.focus({ preventScroll: true });
-            again.click();
+            window.yallaSubmit($("sr-done"), TRADE + " service call", val("sr-name"), text);
+            if (way === "sms") location.href = sms;
           });
           $("sr-restart").addEventListener("click", function () { $("sr-done").hidden = true; form.hidden = false; });
         })();
@@ -421,14 +428,14 @@
             <div class="field field--full"><label for="q-details">Project details <i>(optional)</i></label><textarea id="q-details" rows="3" placeholder="What do you need done, and where in the metro?"></textarea></div>
           </div>
           <div class="est__nav"><button class="btn btn--primary" type="submit">Request an estimate <svg class="i"><use href="#i-arrow"/></svg></button></div>
-          <p class="est__note">Sending opens your email app with your request filled in.</p>
+          <p class="est__note">Your request comes straight to us.</p>
         </form>
 
         <div class="est__done" id="quote-done" hidden>
-          <h3 tabindex="-1">One last step: press send</h3>
-          <p>Your email app should open with your request already written. Send it and we&rsquo;ll get back to you.</p>
+          <h3 tabindex="-1">Sending your request&hellip;</h3>
+          <p data-sent-text>One moment.</p>
           <pre class="est__summary" id="quote-summary"></pre>
-          <p>Email didn&rsquo;t open? <a id="quote-mailto" href="mailto:UV@YALLA-LRR.COM">Open it again</a>, or call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
+          <p>Prefer email? <a id="quote-mailto" href="mailto:UV@YALLA-LRR.COM">Email it to us</a>, or call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
           <div class="est__nav"><button class="btn btn--quiet" type="button" id="quote-restart">Start over</button></div>
         </div>
       </div>
@@ -601,12 +608,13 @@
     mailLink.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Estimate request: " + val("q-service"))
       + "&body=" + encodeURIComponent(body + "\n");
     byId("quote-summary").textContent = body;
+    if (!window.yallaSubmit) { window.location.href = mailLink.href; return; }   /* the page's helper did not load: email as before */
     form.hidden = true;
     done.hidden = false;
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    mailLink.click();
+    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body);
   });
   byId("quote-restart").addEventListener("click", () => {
     form.reset();

@@ -546,7 +546,10 @@
           function pt(x, y, z) { var r = raw(x, y, z); return (ox + r[0] * s).toFixed(1) + "," + (oy + r[1] * s).toFixed(1); }
           function poly(points, fill, stroke, sw) { return el("polygon", { points: points.map(function (q) { return pt(q[0], q[1], q[2]); }).join(" "), fill: fill, stroke: stroke || "none", "stroke-width": sw || 1, "stroke-linejoin": "round" }, svg); }
           function line(a, b, stroke, sw, cap) { var A = pt(a[0], a[1], a[2]).split(","), B = pt(b[0], b[1], b[2]).split(","); return el("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: stroke, "stroke-width": sw, "stroke-linecap": cap || "round" }, svg); }
-          function text(q, dx, dy, str, anchor) { var A = pt(q[0], q[1], q[2]).split(","); var t = el("text", { x: +A[0] + dx, y: +A[1] + dy, "text-anchor": anchor || "middle", "font-size": 20, "font-weight": 700, fill: "#0b1020", stroke: "#fff", "stroke-width": 5, "paint-order": "stroke" }, svg); t.textContent = str; }
+          function text(q, dx, dy, str, anchor) {
+            var A = pt(q[0], q[1], q[2]).split(","), x = +A[0] + dx, w = str.length * 11.5;      // a label stays inside the picture, even beside the widest deck
+            x = anchor === "start" ? Math.min(x, 712 - w) : anchor === "end" ? Math.max(x, 8 + w) : Math.max(8 + w / 2, Math.min(712 - w / 2, x));
+            var t = el("text", { x: x, y: +A[1] + dy, "text-anchor": anchor || "middle", "font-size": 20, "font-weight": 700, fill: "#0b1020", stroke: "#fff", "stroke-width": 5, "paint-order": "stroke" }, svg); t.textContent = str; }
           var edge = shade(lk.top, 0.42), fr = lk.frame, frEdge = shade(fr, 0.55), thin = Math.max(0.4, 0.02 * s);
 
           if (!onPhoto) {       // no photo yet: a plain yard and house wall
@@ -1108,14 +1111,14 @@
             <div class="field field--full"><label for="q-details">Project details <i>(optional)</i></label><textarea id="q-details" rows="3" placeholder="What do you need done, and where in the metro?"></textarea></div>
           </div>
           <div class="est__nav"><button class="btn btn--primary" type="submit">Request an estimate <svg class="i"><use href="#i-arrow"/></svg></button></div>
-          <p class="est__note">Sending opens your email app with your request filled in.</p>
+          <p class="est__note">Your request comes straight to us.</p>
         </form>
 
         <div class="est__done" id="quote-done" hidden>
-          <h3 tabindex="-1">One last step: press send</h3>
-          <p>Your email app should open with your request already written. Send it and we&rsquo;ll get back to you.</p>
+          <h3 tabindex="-1">Sending your request&hellip;</h3>
+          <p data-sent-text>One moment.</p>
           <pre class="est__summary" id="quote-summary"></pre>
-          <p>Email didn&rsquo;t open? <a id="quote-mailto" href="mailto:UV@YALLA-LRR.COM">Open it again</a>, or call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
+          <p>Prefer email? <a id="quote-mailto" href="mailto:UV@YALLA-LRR.COM">Email it to us</a>, or call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
           <div class="est__nav"><button class="btn btn--quiet" type="button" id="quote-restart">Start over</button></div>
         </div>
       </div>
@@ -1288,12 +1291,13 @@
     mailLink.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Estimate request: " + val("q-service"))
       + "&body=" + encodeURIComponent(body + "\n");
     byId("quote-summary").textContent = body;
+    if (!window.yallaSubmit) { window.location.href = mailLink.href; return; }   /* the page's helper did not load: email as before */
     form.hidden = true;
     done.hidden = false;
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    mailLink.click();
+    window.yallaSubmit(done, val("q-service"), val("q-name"), "ESTIMATE REQUEST (from the website: " + document.title + ")\n" + body);
   });
   byId("quote-restart").addEventListener("click", () => {
     form.reset();

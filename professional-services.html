@@ -302,7 +302,7 @@
           <div class="est__nav">
             <button class="btn btn--primary" type="submit">Request service <svg class="i"><use href="#i-arrow"/></svg></button>
           </div>
-          <p class="est__note">Sending opens your email app with your request filled in.</p>
+          <p class="est__note">Your request and files come straight to us.</p>
         </form>
 
         <!-- Planned work: plans and details -->
@@ -378,17 +378,17 @@
           <div class="est__nav">
             <button class="btn btn--primary" type="submit">Send request <svg class="i"><use href="#i-arrow"/></svg></button>
           </div>
-          <p class="est__note">Sending opens your email app with your request filled in.</p>
+          <p class="est__note">Your request and files come straight to us.</p>
         </form>
 
         <!-- After sending -->
         <div class="est__done" id="ps-done" hidden>
-          <h3 tabindex="-1">One last step: press send</h3>
-          <p>Your email app should open with your request already written. Send it and we&rsquo;ll get back to you.</p>
-          <p id="ps-files-note" hidden><strong>Attach these files to the email before you send it:</strong></p>
+          <h3 tabindex="-1">Sending your request&hellip;</h3>
+          <p data-sent-text>One moment.</p>
+          <p id="ps-files-note" hidden><strong>Files with your request:</strong></p>
           <ul class="ps__files" id="ps-files" hidden></ul>
           <pre class="est__summary" id="ps-summary"></pre>
-          <p>Email didn&rsquo;t open? <a id="ps-mailto" href="mailto:UV@YALLA-LRR.COM">Open it again</a>, or call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
+          <p>Prefer email? <a id="ps-mailto" href="mailto:UV@YALLA-LRR.COM">Email it to us</a>, or call or text <a href="tel:+19135654455">913-565-4455</a>.</p>
           <div class="est__nav"><button class="btn btn--quiet" type="button" id="ps-restart">Start over</button></div>
         </div>
       </div>
@@ -601,6 +601,7 @@
 
     pickers[zone.dataset.zone] = {
       names: () => entries.map((e) => e.file.name),
+      files: () => entries.map((e) => e.file),
       clear: () => {
         entries.forEach((e) => { if (e.url) URL.revokeObjectURL(e.url); });
         entries.length = 0;
@@ -679,7 +680,8 @@
   };
 
   const mailLink = byId("ps-mailto");
-  const finish = (subject, rows, fileNames) => {
+  const finish = (subject, type, name, rows, files) => {
+    const fileNames = files.map((f) => f.file.name);
     const shown = rows.filter((r) => r[1]).map((r) => r[0] + ": " + r[1]).join("\n");
     const body = shown + (fileNames.length ? "\nFiles to attach: " + fileNames.join(", ") : "");
     mailLink.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body + "\n");
@@ -692,13 +694,14 @@
       filesList.append(li);
     });
     byId("ps-files-note").hidden = filesList.hidden = !fileNames.length;
+    if (!window.yallaSubmit) { window.location.href = mailLink.href; return; }   /* the page's helper did not load: email as before */
     Object.keys(forms).forEach((k) => { forms[k].hidden = true; });
     segBox.hidden = true;
     done.hidden = false;
     $("h3", done).focus({ preventScroll: true });
     const top = card.getBoundingClientRect().top;
     if (top < 84) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? "auto" : "smooth" });
-    mailLink.click();
+    window.yallaSubmit(done, type, name, subject.toUpperCase() + " (from the website)\n" + shown, files);
   };
 
   forms.call.addEventListener("submit", (e) => {
@@ -711,7 +714,7 @@
     c.check("c-issue", val("c-issue").length > 2, "Tell us briefly what’s going on.");
     if (c.first()) { c.first().focus(); return; }
     const trade = picked(forms.call, "c-trade")[0] || "";
-    finish("Service call" + (trade ? ": " + trade : ""), [
+    finish("Service call" + (trade ? ": " + trade : ""), "Service call" + (trade ? ", " + trade : ""), val("c-name"), [
       ["Request", "Service call"],
       ["Service", trade],
       ["Property", picked(forms.call, "c-prop")[0]],
@@ -720,7 +723,7 @@
       ["Email", val("c-email")],
       ["Phone", val("c-phone")],
       ["Issue", val("c-issue")]
-    ], pickers["call-photos"].names());
+    ], pickers["call-photos"].files().map((file) => ({ kind: "photos", file })));
   });
 
   forms.plan.addEventListener("submit", (e) => {
@@ -733,7 +736,7 @@
     c.check("p-email", emailOk(val("p-email")), "That email address doesn’t look right.");
     if (!trades.length) { $('input[name="p-trade"]', forms.plan).focus(); return; }
     if (c.first()) { c.first().focus(); return; }
-    finish("Planned work: " + trades.join(", "), [
+    finish("Planned work: " + trades.join(", "), "Planned work, " + trades.join(" and "), val("p-name"), [
       ["Request", "Planned work"],
       ["Services", trades.join(", ")],
       ["Property", picked(forms.plan, "p-prop")[0]],
@@ -742,7 +745,7 @@
       ["Phone", val("p-phone")],
       ["Email", val("p-email")],
       ["Project address", val("p-address")]
-    ], pickers["plan-pdf"].names().concat(pickers["plan-other"].names()));
+    ], pickers["plan-pdf"].files().concat(pickers["plan-other"].files()).map((file) => ({ kind: "sketch", file })));
   });
   forms.plan.addEventListener("change", (e) => {
     if (e.target.name === "p-trade") setErr("err-p-trade", "");
