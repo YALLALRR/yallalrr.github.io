@@ -567,7 +567,7 @@
           go.disabled = back.disabled = true;
           $("pl-failed").hidden = true;
           status.textContent = "Sending your details…";
-          post({ action: "start", data: { name: value("pl-name"), type: picked("pl-type"), email: value("pl-email") }, summary: $("pl-summary").textContent })
+          post({ action: "start", data: { name: value("pl-name"), type: picked("pl-type"), email: value("pl-email"), page: location.pathname.split("/").pop() }, summary: $("pl-summary").textContent })
             .then(function (j) {
               folder = j;
               return queue.reduce(function (chain, item, i) {

@@ -29,7 +29,7 @@
   window.yallaSend = (type, name, summary, files, email) => {
     if (!INBOX.url) return Promise.reject(new Error("off"));
     let missed = 0;                                    /* files that did not arrive; the request itself still goes */
-    return post({ action: "start", data: { name, type, email: email || "" }, summary }).then((box) =>
+    return post({ action: "start", data: { name, type, email: email || "", page: location.pathname.split("/").pop() }, summary }).then((box) =>
       (files || []).reduce((chain, f) => chain.then(() => toBase64(f.file).then((data) =>
         post({ action: "file", id: box.id, key: box.key, kind: f.kind, name: f.file.name, type: f.file.type || "application/octet-stream", data }))
           .catch(() => { missed += 1; })), Promise.resolve())
