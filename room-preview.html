@@ -463,7 +463,7 @@
         });
 
         // ----- kitchens only: the walls with cabinets give a starting price, by the same rule as the instant budget
-        var PRICE = {"deck":{"wood":57.73,"composite":90.7031,"step_sqft":4,"cedar_over_wood":1.25,"tone_over_wood":1.1},"kitchen":{"per_linear_ft":770,"rows":2,"island_width":3}}, kit = null;        // kit: the price and its lines, once walls are entered
+        var PRICE = {"deck":{"wood":57.73,"composite":90.7031,"step_sqft":4,"cedar_over_wood":1.25,"tone_over_wood":1.1},"cover":{"pergola":41.63,"roof":59.47,"cedar_over_wood":1.25,"tone_over_wood":1.1},"kitchen":{"per_linear_ft":770,"rows":2,"island_width":3}}, kit = null;        // kit: the price and its lines, once walls are entered
         function knum(id, low, high, fallback) { var v = parseFloat($(id).value); return isFinite(v) ? Math.min(high, Math.max(low, v)) : fallback; }
         function lf(n) { return (Math.round(n * 10) / 10) + (n === 1 ? " linear foot" : " linear ft"); }
         function dollars(n) { return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
