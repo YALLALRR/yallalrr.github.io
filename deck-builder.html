@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Deck building", "serviceType": "Deck building", "description": "New deck design and construction in wood and composite, stairs, railings, covered decks, pergolas, patio covers, and deck repairs in the Kansas City metro.", "provider": {"@id": "https://YALLA-LRR.COM/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Kansas City metropolitan area"}, "url": "https://YALLA-LRR.COM/deck-builder.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://YALLA-LRR.COM/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://YALLA-LRR.COM/services.html"}, {"@type": "ListItem", "position": 3, "name": "Deck builder", "item": "https://YALLA-LRR.COM/deck-builder.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a deck cost in Kansas City?", "acceptedAnswer": {"@type": "Answer", "text": "The deck designer on this page shows a ballpark price as you change the size and the decking. Size, height, the decking material, stairs, and railings move the number the most. We look at your design and photos, visit when it is needed, and give you a written estimate before any work begins."}}, {"@type": "Question", "name": "Wood or composite for a deck?", "acceptedAnswer": {"@type": "Answer", "text": "Wood costs less up front and needs regular sealing. Composite costs more and needs little upkeep. The comparison table above lays out the trade-offs."}}, {"@type": "Question", "name": "Do I need a permit to build a deck?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Rules differ by city on the Kansas and Missouri sides of the metro, so we check what your address requires before we build."}}, {"@type": "Question", "name": "Do you repair existing decks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Deck repair and board replacement are part of what we do."}}, {"@type": "Question", "name": "Do you build covered decks, pergolas, and patio covers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Covered decks, stairs, and railings are part of our deck work. We also build pergolas and roofs over a patio or a deck you already have. The deck designer on this page shows both, with a ballpark price. Outlets, a ceiling fan, and a heater can be added. We price those at a visit to your home."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a deck cost in Kansas City?", "acceptedAnswer": {"@type": "Answer", "text": "The deck designer on this page shows a ballpark price as you change the size and the decking. Size, height, the decking material, stairs, and railings move the number the most. We look at your design and photos, visit when it is needed, and give you a written estimate before any work begins."}}, {"@type": "Question", "name": "Wood or composite for a deck?", "acceptedAnswer": {"@type": "Answer", "text": "Wood costs less up front and needs regular sealing. Composite costs more and needs little upkeep. The comparison table above lays out the trade-offs."}}, {"@type": "Question", "name": "Do I need a permit to build a deck?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Rules differ by city on the Kansas and Missouri sides of the metro, so we check what your address requires before we build."}}, {"@type": "Question", "name": "Do you repair existing decks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Deck repair and board replacement are part of what we do."}}, {"@type": "Question", "name": "Do you build covered decks, pergolas, and patio covers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Covered decks, stairs, and railings are part of our deck work. We also build pergolas and roofs over a patio or a deck you already have. The deck designer on this page shows both, with a ballpark price. Outlets, lights, a ceiling fan, and a heater can be added. We price those at a visit to your home."}}]}</script>
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231247c9'/%3E%3Cpath d='M5 18 16 8l11 10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,6 +211,7 @@
         .dk__range::-moz-range-thumb{width:16px;height:16px;border:3px solid #fff;border-radius:50%;background:var(--electric);box-shadow:0 4px 10px rgba(0,0,0,.55)}
         .dk__range:focus-visible{outline:3px solid var(--blue-200);outline-offset:2px;border-radius:999px}
         .dk__seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.25rem;margin-top:.55rem;padding:.25rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.05)}
+        .dk__seg--two{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
         .dk__seg label{position:relative;display:block;cursor:pointer}
         .dk__seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
         .dk__seg span{display:grid;place-items:center;height:100%;padding:.6rem .5rem;border-radius:10px;text-align:center;font-size:.95rem;font-weight:700;line-height:1.2;color:var(--on-dark-2);transition:background-color .2s,color .2s}
@@ -355,12 +356,13 @@
               <input class="dk__range" type="range" min="7" max="12" step="1" value="8" data-for="dk-ch" aria-label="Height under the beam, in feet" tabindex="-1">
             </div>
             <h4 id="dk-cx-label">Extras</h4>
-            <div class="dk__seg" role="group" aria-labelledby="dk-cx-label">
+            <div class="dk__seg dk__seg--two" role="group" aria-labelledby="dk-cx-label">
               <label><input type="checkbox" id="dk-x-o" value="outlets"><span>Outlets</span></label>
+              <label><input type="checkbox" id="dk-x-l" value="lights"><span>Lights</span></label>
               <label><input type="checkbox" id="dk-x-f" value="ceiling fan"><span>Ceiling fan</span></label>
               <label><input type="checkbox" id="dk-x-h" value="heater"><span>Heater</span></label>
             </div>
-            <p class="dk__hint">Outlets, a ceiling fan, and a heater are priced at a visit to your home. They are not in the ballpark price.</p>
+            <p class="dk__hint">Outlets, lights, a ceiling fan, and a heater are priced at a visit to your home. They are not in the ballpark price.</p>
           </div>
           <div class="dk__card">
             <h3><span class="dk__n">4</span>See it on your house</h3>
@@ -522,7 +524,7 @@
             var cv = { type: pick("dk-ct") === "roof" ? "roof" : "pergola", mat: pick("dk-cm") || "pine", clear: val("dk-ch", 7, 12, 8),
                        w: p.deck ? Math.min(val("dk-cw", 6, 40, p.w), p.w) : p.w, d: p.deck ? Math.min(val("dk-cd", 6, 16, p.d), p.d) : p.d };
             cv.x0 = (p.w - cv.w) / 2;
-            cv.extras = EXTRAS.filter(function (x) { return $(x[1]).checked; });      // outlets, a fan, a heater: chosen here, priced at a visit
+            cv.extras = EXTRAS.filter(function (x) { return $(x[1]).checked; });      // outlets, lights, a fan, a heater: chosen here, priced at a visit
             cv.ov = cv.d > 15 ? cv.d - 14 : cv.d >= 8 ? 1 : 0.5;            // the rafters run this far past the beam; a rafter tail may be no more than 2 ft (R802.7.1.1)
             if (p.deck && Math.abs(cv.d - cv.ov - (p.d - c)) < 0.45) cv.ov += 0.5;   // over a deck, the cover's posts stand just behind the deck beam, not on it
             cv.pd = cv.d - cv.ov;                                           // "porch depth": from the house (or the back edge) to the beam
@@ -636,7 +638,7 @@
           cedar:     { code: "C", name: "real cedar board system",               top: "#d09a6b", vary: 0.13, grain: 0.34, frame: "#b2925c" },
           composite: { code: "X", name: "composite deck board system",           top: "#8f8a84", vary: 0.03, grain: 0.12, frame: "#b2925c" }
         };
-        var EXTRAS = [["O", "dk-x-o", "outlets"], ["F", "dk-x-f", "a ceiling fan"], ["H", "dk-x-h", "a heater"]];      // [letter in the design code, checkbox, words]
+        var EXTRAS = [["O", "dk-x-o", "outlets"], ["L", "dk-x-l", "lights"], ["F", "dk-x-f", "a ceiling fan"], ["H", "dk-x-h", "a heater"]];      // [letter in the design code, checkbox, words]
         function extrasText(cv) { var w = cv.extras.map(function (x) { return x[2]; }); return w.length > 2 ? w.slice(0, -1).join(", ") + ", and " + w[w.length - 1] : w.join(" and "); }
         var CWOOD = { pine: "pressure-treated pine", tone: "cedar-tone pressure-treated", cedar: "real cedar" };      // the wood of a pergola or a roof
         var view = { zoom: 0.7, dx: 0, dy: 0, photo: "", vh: 470 };
@@ -1075,11 +1077,11 @@
         function code(o) {
           var p = o.p, cv = o.cv, parts = [p.deck ? "DK" : "CV", p.w, p.d, p.deck ? p.h : 0, p.attached ? "A" : "F", LOOK[p.mat].code, p.stairs ? "S" : "N", p.rail ? "R" : "N"];
           if (cv) parts.push(cv.type === "roof" ? "RF" : "PG", LOOK[cv.mat].code, cv.w, cv.d, cv.clear);      // a pergola (PG) or a roof (RF): its wood, width, depth and height
-          if (cv && cv.extras.length) parts.push("E" + cv.extras.map(function (x) { return x[0]; }).join(""));      // extras: O outlets, F fan, H heater
+          if (cv && cv.extras.length) parts.push("E" + cv.extras.map(function (x) { return x[0]; }).join(""));      // extras: O outlets, L lights, F fan, H heater
           return parts.join("-");
         }
         function load(str) {
-          var m = /(DK|CV)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-([AF])-([PTCX])-([SN])-([RN])(?:-(RF|PG)-([PTC])-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)(?:-E([OFH]{1,3}))?)?/i.exec(str || "");
+          var m = /(DK|CV)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-([AF])-([PTCX])-([SN])-([RN])(?:-(RF|PG)-([PTC])-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)(?:-E([OFHL]{1,4}))?)?/i.exec(str || "");
           if (!m) return false;
           function choose(name, value) { var e = root.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (e) e.checked = true; }
           var isDeck = m[1].toUpperCase() === "DK";
@@ -1344,7 +1346,7 @@
           </details>
           <details name="page-faq">
             <summary>Do you build covered decks, pergolas, and patio covers?</summary>
-            <p>Yes. Covered decks, stairs, and railings are part of our deck work. We also build pergolas and roofs over a patio or a deck you already have. The <a href="#designer">deck designer</a> on this page shows both, with a ballpark price. Outlets, a ceiling fan, and a heater can be added. We price those at a visit to your home.</p>
+            <p>Yes. Covered decks, stairs, and railings are part of our deck work. We also build pergolas and roofs over a patio or a deck you already have. The <a href="#designer">deck designer</a> on this page shows both, with a ballpark price. Outlets, lights, a ceiling fan, and a heater can be added. We price those at a visit to your home.</p>
           </details>
         </div>
       </div>
